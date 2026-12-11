@@ -19,6 +19,7 @@ int usage()
 
 int main(int argc, char *argv[])
 {
+
     char etac[] = "-e";
     if (argc < 2)
     {
@@ -34,32 +35,33 @@ int main(int argc, char *argv[])
         {
             ogMsg.push_back(argv[o][i]);
         }
-        std::cout << "";
-        ogMsg.push_back('\0');
+        ogMsg.push_back('\32');
+    }
+    for (int i = 0; ogMsg.size() != i; i++)
+    {
+        std::cout << ogMsg[i];
     }
     std::vector<int> decryptkey = {};
     std::vector<char> cipherMsg = {};
     int sIndex = 0;
     int iter = 2;
     std::cout << "\rworking...";
-    for (iter; iter < argc; iter++)
-    {
-        int argLength = strlen(argv[iter]);
-        while ( sIndex != argLength )
-        {
 
-            // while this is going do specialpting... then display decryption key
-            Sleep(1000);
-            int randNum = randnum();
+    int argLength = strlen(argv[iter]);
+    while ( sIndex != ogMsg.size())
+    {
+        std::cout << sIndex;
+        // while this is going do specialpting... then display decryption key
+        Sleep(1000);
+        int randNum = randnum();
             // dbg statement
-            std::cout << '\n' << ogMsg[sIndex] + randNum;
-            auto pos = decryptkey.begin();
-            pos = decryptkey.insert(pos, randNum);
-            cipherMsg.push_back(ogMsg[sIndex] + randNum);
-            sIndex++;
-            pos++;
-        }
-        sIndex = 0;
+            //std::cout << '\n' << ogMsg[sIndex] + randNum;
+        auto pos = decryptkey.begin();
+        pos = decryptkey.insert(pos, randNum);
+        std::cout << ogMsg[sIndex];
+        cipherMsg.push_back(ogMsg[sIndex] + randNum);
+        sIndex++;
+        pos++;
     }
 
     std::cout << "\ncomplete!\n\n";
@@ -90,8 +92,7 @@ notes!
 
 ~ to-do
 
-    a smooth user experience.
-    ~ make it so spaces are ciphered as well.
+    ~ fix program ciphering extra junk character.
     ~ write a decrypter algorithm that takes a decryptkey.
     ~ document functions and header files clearly and concisely.
 
