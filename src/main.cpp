@@ -17,58 +17,55 @@ int usage()
     return 1;
 }
 
-int main(int argc, char *argv[])
+int encrypt(int *argc, std::vector<char> msg)
 {
-
-    char etac[] = "-e";
-    if (argc < 2)
-    {
-        usage();
-        return 1;
-    }
-
-    // call encrypt if strcmp evals to false
-    std::vector<char> ogMsg = {};
-    for (int o = 2; o < argc; o++)
-    {
-        for (int i = 0; argv[o][i] != '\0'; i++)
-        {
-            ogMsg.push_back(argv[o][i]);
-        }
-        ogMsg.push_back('\32');
-    }
-    for (int i = 0; ogMsg.size() != i; i++)
-    {
-        std::cout << ogMsg[i];
-    }
     std::vector<int> decryptkey = {};
     std::vector<char> cipherMsg = {};
     int sIndex = 0;
     int iter = 2;
-    std::cout << "\rworking...";
+    // dbg place /r after done.
+    std::cout << "working...";
 
-    int argLength = strlen(argv[iter]);
-    while ( sIndex != ogMsg.size())
+    while ( sIndex != msg.size())
     {
-        std::cout << sIndex;
+        //std::cout << sIndex;
         // while this is going do specialpting... then display decryption key
         Sleep(1000);
         int randNum = randnum();
-            // dbg statement
-            //std::cout << '\n' << ogMsg[sIndex] + randNum;
-        auto pos = decryptkey.begin();
-        pos = decryptkey.insert(pos, randNum);
-        std::cout << ogMsg[sIndex];
-        cipherMsg.push_back(ogMsg[sIndex] + randNum);
+        decryptkey.push_back(randNum);
+        //std::cout << msg[sIndex];
+        cipherMsg.push_back(msg[sIndex] + randNum);
+        //std::cout << sIndex;
         sIndex++;
-        pos++;
     }
+
+    // dbg code.
+
+    /*
+    for (int i = 0; i < cipherMsg.size(); i++)
+    {
+        std::cout << cipherMsg[i] << '\n';
+    }
+    */
+
+
 
     std::cout << "\ncomplete!\n\n";
     std::cout << "original message: ";
-    for (int i = 2; i < argc; i++)
+    for (int i = 0; i < msg.size(); i++)
     {
-        std::cout << argv[i] << " ";
+        std::cout << msg[i];
+        //dbg code
+        /*
+        if (msg[i] != '\32')
+        {
+            std::cout << msg[i];
+        }
+        else
+        {
+            std::cout << " ";
+        }
+        */
     }
     std::cout << "\ncipher text: ";
     for (int i = 0; i != cipherMsg.size(); i++)
@@ -76,11 +73,40 @@ int main(int argc, char *argv[])
         std::cout << cipherMsg[i];
     }
     std::cout << "\ndecryption key: ";
-    for (int i = decryptkey.size()-1; i != -1; i--)
+    for (int i = 0; i < decryptkey.size(); i++)
     {
+        //dbg code
         //std::cout << key.size();
         std::cout << decryptkey[i];
     }
+}
+
+int main(int argc, char *argv[])
+{
+
+    //char etac[] = "-e";
+    if (argc < 2)
+    {
+        usage();
+        return 1;
+    }
+
+
+    std::vector<char> msg = {};
+    for (int o = 2; o < argc; o++)
+    {
+        for (int i = 0; argv[o][i] != '\0'; i++)
+        {
+            msg.push_back(argv[o][i]);
+        }
+        if (( argc - 1 ) != o)
+        {
+            msg.push_back(' ');
+        }
+    }
+
+    encrypt(&argc, msg);
+
 }
 
 /*
